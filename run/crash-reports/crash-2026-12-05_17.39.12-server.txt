@@ -1,0 +1,175 @@
+---- Minecraft Crash Report ----
+// Hi. I'm Minecraft, and I'm a crashaholic.
+
+Time: 2026-12-05 17:39:12
+Description: Exception in server tick loop
+
+net.purple_network.simplecities.database.DatabaseException: Failed to initialize connection pool: Failed to initialize pool: Could not create connection to database server. Attempted reconnect 3 times. Giving up.
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.ConnectionPool.<init>(ConnectionPool.java:44) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.Database.<init>(Database.java:46) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.DatabaseManager.register(DatabaseManager.java:42) ~[%23197!/:?] {re:classloading}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.Simplecities.onServerStarting(Simplecities.java:68) ~[%23197!/:?] {re:classloading}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23156!/:?] {}
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23156!/:?] {}
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.server.ServerLifecycleHooks.handleServerStarting(ServerLifecycleHooks.java:109) ~[neoforge-21.1.268.jar%23196!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.initServer(IntegratedServer.java:81) ~[neoforge-21.1.268.jar%23195!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:673) ~[neoforge-21.1.268.jar%23195!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.268.jar%23195!/:?] {re:classloading,pl:accesstransformer:B}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+Caused by: com.zaxxer.hikari.pool.HikariPool$PoolInitializationException: Failed to initialize pool: Could not create connection to database server. Attempted reconnect 3 times. Giving up.
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.throwPoolInitializationException(HikariPool.java:584) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:571) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:80) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.ConnectionPool.<init>(ConnectionPool.java:42) ~[%23197!/:?] {re:classloading}
+	... 10 more
+Caused by: java.sql.SQLNonTransientConnectionException: Could not create connection to database server. Attempted reconnect 3 times. Giving up.
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:102) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:89) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:81) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:55) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:65) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.connectWithRetries(ConnectionImpl.java:914) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:833) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:80) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.ConnectionPool.<init>(ConnectionPool.java:42) ~[%23197!/:?] {re:classloading}
+	... 10 more
+Caused by: com.mysql.cj.exceptions.CJCommunicationsException: Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) ~[?:?] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:52) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:95) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:140) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.exceptions.ExceptionFactory.createCommunicationsException(ExceptionFactory.java:156) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:79) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.NativeSession.connect(NativeSession.java:142) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.connectWithRetries(ConnectionImpl.java:854) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:833) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:80) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.ConnectionPool.<init>(ConnectionPool.java:42) ~[%23197!/:?] {re:classloading}
+	... 10 more
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[?:?] {}
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[?:?] {}
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542) ~[?:?] {}
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[?:?] {}
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327) ~[?:?] {}
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[?:?] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.protocol.StandardSocketFactory.connect(StandardSocketFactory.java:144) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:53) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.NativeSession.connect(NativeSession.java:142) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.connectWithRetries(ConnectionImpl.java:854) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:833) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/mysql.connector.j@26.10.0/com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180) ~[mysql-connector-j-26.10.0.jar%23129!/:26.10.0] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at MC-BOOTSTRAP/com.zaxxer.hikari@5.1.0/com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:80) ~[HikariCP-5.1.0.jar%23130!/:?] {}
+	at TRANSFORMER/simplecities@0.0.1/net.purple_network.simplecities.database.ConnectionPool.<init>(ConnectionPool.java:42) ~[%23197!/:?] {re:classloading}
+	... 10 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 21.0.2, Oracle Corporation
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 358445728 bytes (341 MiB) / 687865856 bytes (656 MiB) up to 8573157376 bytes (8176 MiB)
+	CPUs: 16
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD Ryzen 7 5700X 8-Core Processor             
+	Identifier: AuthenticAMD Family 25 Model 33 Stepping 2
+	Microarchitecture: Zen 3
+	Frequency (GHz): 3.40
+	Number of physical packages: 1
+	Number of physical CPUs: 8
+	Number of logical CPUs: 16
+	Graphics card #0 name: AMD Radeon RX 7700 XT
+	Graphics card #0 vendor: Advanced Micro Devices, Inc.
+	Graphics card #0 VRAM (MiB): 12272.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 31.0.22030.2
+	Memory slot #0 capacity (MiB): 8192.00
+	Memory slot #0 clockSpeed (GHz): 2.13
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 8192.00
+	Memory slot #1 clockSpeed (GHz): 2.13
+	Memory slot #1 type: DDR4
+	Memory slot #2 capacity (MiB): 8192.00
+	Memory slot #2 clockSpeed (GHz): 2.13
+	Memory slot #2 type: DDR4
+	Memory slot #3 capacity (MiB): 8192.00
+	Memory slot #3 clockSpeed (GHz): 2.13
+	Memory slot #3 type: DDR4
+	Virtual memory max (MiB): 37917.85
+	Virtual memory used (MiB): 25465.13
+	Swap memory total (MiB): 5223.80
+	Swap memory used (MiB): 223.70
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 401930.31, total: 1906732.00
+	Space in storage for workdir (MiB): available: 401930.31, total: 1906732.00
+	JVM Flags: 0 total; 
+	Server Running: true
+	Player Count: 0 / 8; []
+	Active Data Packs: vanilla, mod_data, mod/simplecities, mod/neoforge
+	Available Data Packs: bundle, trade_rebalance, vanilla, mod/neoforge, mod/simplecities, mod_data
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 791676172310064907
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'neoforge'; Server brand changed to 'neoforge'
+	Launched Version: 21.1.268
+	ModLauncher: 11.0.5+main.901c6ea8
+	ModLauncher launch target: forgeclientdev
+	ModLauncher services: 
+		sponge-mixin-0.16.4+mixin.0.8.7.jar mixin PLUGINSERVICE 
+		loader-4.0.45.jar slf4jfixer PLUGINSERVICE 
+		loader-4.0.45.jar runtime_enum_extender PLUGINSERVICE 
+		at-modlauncher-10.0.1.jar accesstransformer PLUGINSERVICE 
+		loader-4.0.45.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-11.0.5.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-11.0.5.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		javafml@4.0
+		lowcodefml@4.0
+		minecraft@4.0
+	Mod List: 
+		neoforge-21.1.268.jar                             |Minecraft                     |minecraft                     |1.21.1              |Manifest: NOSIGNATURE
+		neoforge-21.1.268.jar                             |NeoForge                      |neoforge                      |21.1.268            |Manifest: NOSIGNATURE
+		main                                              |Simple Cities                 |simplecities                  |0.0.1               |Manifest: NOSIGNATURE
+	Crash Report UUID: bf5e4f61-d575-40df-9af1-57283868e141
+	FML: 4.0.45
+	NeoForge: 21.1.268

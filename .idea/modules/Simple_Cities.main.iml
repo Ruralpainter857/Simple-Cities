@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module version="4">
+  <component name="BpmStudioProjectModulesStateV2">
+    <option name="hasState" value="true" />
+    <option name="moduleState">
+      <BpmStudioModuleStateV2>
+        <option name="artifactGroup" value="net.purple_network" />
+        <option name="artifactName" value="simplecities" />
+        <option name="artifactVersion" value="0.0.1" />
+        <option name="buildFilePath" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build.gradle" />
+        <option name="buildScriptDependencies">
+          <Dependency configuration="classpath" group="net.neoforged.moddev" name="net.neoforged.moddev.gradle.plugin" version="2.0.149" />
+        </option>
+        <option name="buildSystemName" value="Gradle" />
+        <option name="classesDir" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build\classes\java\main" />
+        <option name="dependencies">
+          <Dependency configuration="implementation" group="com.mysql" name="mysql-connector-j" version="26.10.0">
+            <ExcludeRule group="com.google.protobuf" />
+          </Dependency>
+          <Dependency configuration="implementation" group="com.zaxxer" name="HikariCP" version="5.1.0">
+            <ExcludeRule group="org.slf4j" />
+          </Dependency>
+        </option>
+        <option name="jarFile" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build\libs\simplecities-0.0.1.jar" />
+        <option name="mavenLocal" value="true" />
+        <option name="mavenLocalURI" value="file:/$MAVEN_REPOSITORY$/" />
+        <option name="moduleName" value="Simple Cities" />
+        <option name="rootBuildFilePath" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build.gradle" />
+        <option name="rootProjectName" value="Simple Cities" />
+        <option name="stateRepositories">
+          <Repository url="https://maven.neoforged.net/mojang-meta/" />
+          <Repository url="https://libraries.minecraft.net/" />
+          <Repository url="https://maven.neoforged.net/releases/" />
+        </option>
+      </BpmStudioModuleStateV2>
+    </option>
+  </component>
+  <component name="FacetManager">
+    <facet type="minecraft" name="Minecraft">
+      <configuration>
+        <autoDetectTypes>
+          <platformType>MIXIN</platformType>
+          <platformType>NEOFORGE</platformType>
+          <platformType>MCP</platformType>
+        </autoDetectTypes>
+        <projectReimportVersion>1</projectReimportVersion>
+      </configuration>
+    </facet>
+  </component>
+  <component name="McpModuleSettings">
+    <option name="minecraftVersion" value="1.21.1" />
+    <option name="platformVersion" value="21.1.268" />
+    <option name="srgType" value="TSRG" />
+  </component>
+</module>

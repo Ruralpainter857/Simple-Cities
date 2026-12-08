@@ -1,0 +1,17 @@
+[cities]
+	#DB password
+	ZDBPW = "123456"
+	#DB URL
+	URL = "localhost"
+	#DB NAME
+	NAME = "simplecities_data"
+	#DB USERNAME
+	USERNAME = "simplecities"
+	#Port of the server
+	port = 3306
+	#Departure amount of money
+	# Default: 500
+	# Range: 1 ~ 10000
+	basemoney = 500
+	#A list of items to log on common setup.
+	items = ["Fiouze", "Fuze", "FuzeIII"]
