@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "simplecities:block/market_block_bottom",
-    "side": "simplecities:block/market_block_side",
-    "top": "simplecities:block/market_block_top"
-  }
-}
