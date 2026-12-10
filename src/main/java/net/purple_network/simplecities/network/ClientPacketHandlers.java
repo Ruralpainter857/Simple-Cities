@@ -6,14 +6,17 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import net.purple_network.simplecities.cities.CityQuest;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.purple_network.simplecities.gui.screens.GuildCreationGui;
 import net.purple_network.simplecities.gui.screens.GuildGui;
 import net.purple_network.simplecities.network.guild_packet.OpenGuildViewPacket;
 import net.purple_network.simplecities.network.guild_packet.OpenWarperGuiPacket;
+import net.purple_network.simplecities.gui.screens.MarketGui;
 import net.purple_network.simplecities.network.guild_packet.RemoveSpikePacket;
 import net.purple_network.simplecities.network.guild_packet.RenderRingPacket;
+import net.purple_network.simplecities.network.market_packet.OpenMarketPacket;
 
 import java.util.List;
 
@@ -24,7 +27,12 @@ public class ClientPacketHandlers {
         Minecraft.getInstance().setScreen(new GuildCreationGui(ctx.player()));
     }
 
+    public static void openMarket(OpenMarketPacket packet) {
+        Minecraft.getInstance().setScreen(new MarketGui(packet.pos(), packet.trades(), packet.manage(), packet.ownerName()));
+    }
+
     public static void openGuildView(Player player, OpenGuildViewPacket packet) {
+        CityQuest.setClientQuests(packet.quests());
         Minecraft minecraft = Minecraft.getInstance();
         // Si la GUI est deja ouverte, on la met a jour sur place : l'onglet et la page
         // consultes sont conserves, ce qui permet de rafraichir apres chaque action.

@@ -22,7 +22,7 @@ public class ModBlockStateProvider extends BlockStateProvider { // Juste ne TOUC
     @Override
     protected void registerStatesAndModels() {
         blockWithItem(BlockRegistry.ASPHALTE_BLOCK);
-        blockWithItem(BlockRegistry.MARKET_BLOCK);
+        simpleSidedBlock(BlockRegistry.MARKET_BLOCK);
 
     }
     private void blockWithItem(DeferredBlock<?> deferredBlock){

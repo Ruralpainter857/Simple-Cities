@@ -13,9 +13,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.purple_network.simplecities.Registries.*;
+import net.purple_network.simplecities.cities.CityQuest;
 import net.purple_network.simplecities.cities.GuildManager;
 import net.purple_network.simplecities.database.DatabaseManager;
-import net.purple_network.simplecities.gui.utils.RenderUtils;
 import net.purple_network.simplecities.zones.ZonesManager;
 import org.slf4j.Logger;
 
@@ -34,7 +34,6 @@ public class Simplecities {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public Simplecities(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::onClientSetup);
-        modEventBus.addListener(RenderUtils::onRegisterShaders);
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.CONFIG_SPEC);
 
         ItemRegistry.register(modEventBus);
@@ -59,27 +58,47 @@ public class Simplecities {
     }
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        GuildManager.get(event.getServer()).initializeGuilds();
+        var server = event.getServer();
+        CityQuest.load(server);
+        MANAGER.setServer(server); // Protection d'injection de données client
         MANAGER.initialiseRegions(); // Charger les Regions depuis le SavedData du monde
-        MANAGER.initialiseClaims(); // Charger les Claims depuis la base de données
-        MANAGER.setServer(event.getServer()); // Protection d'injection de données client
+
+        if (DatabaseSetup.isDatabaseReady()) {
+            GuildManager.get(server).initializeGuilds();
+            MANAGER.initialiseClaims();
+        } else {
+            LOGGER.info("SimpleCities database not ready yet; will synchronize once connection is established.");
+            DatabaseSetup.whenReady().thenRun(() -> {
+                if (DatabaseSetup.isDatabaseReady()) {
+                    server.execute(() -> {
+                        GuildManager.get(server).initializeGuilds();
+                        MANAGER.initialiseClaims();
+                        LOGGER.info("SimpleCities synchronized with database.");
+                    });
+                }
+            });
+        }
     }
 
     @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
-        // Envoyer les données vers les DB avant de fermer les pools
-        try {
-            GuildManager.get(event.getServer()).syncGuildsWithDB();
-            LOGGER.info("SimpleCities data synced with database");
-        } catch (Exception e) {
-            LOGGER.error("Failed to sync Cities with database", e);
-        }
+        if (DatabaseSetup.isDatabaseReady()) {
+            // Envoyer les données vers les DB avant de fermer les pools
+            try {
+                GuildManager.get(event.getServer()).syncGuildsWithDB();
+                LOGGER.info("SimpleCities data synced with database");
+            } catch (Exception e) {
+                LOGGER.error("Failed to sync Cities with database", e);
+            }
 
-        try {
-            MANAGER.syncClaimsToDB();
-            LOGGER.info("ytermod Claims synced with database");
-        } catch (Exception e) {
-            LOGGER.error("Failed to sync claims with database", e);
+            try {
+                MANAGER.syncClaimsToDB();
+                LOGGER.info("SimpleCities Claims synced with database");
+            } catch (Exception e) {
+                LOGGER.error("Failed to sync claims with database", e);
+            }
+        } else {
+            LOGGER.warn("SimpleCities database was not connected; skipping database sync on shutdown.");
         }
 
         DatabaseManager.get().shutdownAll();

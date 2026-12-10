@@ -42,3 +42,4 @@
 /fill -150 -61 -8 -416 -61 -6 simplecities:asphalte
 /fill -65 -61 -6
 /fill -65 -61 -6 204 -61 -8 simplecities:asphalte
+/city claim

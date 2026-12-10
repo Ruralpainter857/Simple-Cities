@@ -17,7 +17,7 @@ license = "MIT"
 # The modid of the mod
 modId = "simplecities" #mandatory
 # The version number of the mod
-version = "0.0.1" #mandatory
+version = "0.2.3" #mandatory
 # A display name for the mod
 displayName = "Simple Cities" #mandatory
 # A URL for the "homepage" for this mod, displayed in the mod UI

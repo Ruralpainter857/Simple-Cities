@@ -6,7 +6,7 @@
       <BpmStudioModuleStateV2>
         <option name="artifactGroup" value="net.purple_network" />
         <option name="artifactName" value="simplecities" />
-        <option name="artifactVersion" value="0.0.1" />
+        <option name="artifactVersion" value="0.2.3" />
         <option name="buildFilePath" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build.gradle" />
         <option name="buildScriptDependencies">
           <Dependency configuration="classpath" group="net.neoforged.moddev" name="net.neoforged.moddev.gradle.plugin" version="2.0.149" />
@@ -21,7 +21,7 @@
             <ExcludeRule group="org.slf4j" />
           </Dependency>
         </option>
-        <option name="jarFile" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build\libs\simplecities-0.0.1.jar" />
+        <option name="jarFile" value="C:\Users\Felixs\Documents\Purple Network\Modding\Simple Cities\build\libs\simplecities-0.2.3.jar" />
         <option name="mavenLocal" value="true" />
         <option name="mavenLocalURI" value="file:/$MAVEN_REPOSITORY$/" />
         <option name="moduleName" value="Simple Cities" />

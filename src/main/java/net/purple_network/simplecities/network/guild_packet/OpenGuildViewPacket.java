@@ -6,6 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.purple_network.simplecities.cities.City;
+import net.purple_network.simplecities.cities.CityQuest;
 
 import java.util.List;
 
@@ -19,8 +20,13 @@ import java.util.List;
  */
 public record OpenGuildViewPacket(
     City guild,
-    boolean forceOpen
+    boolean forceOpen,
+    List<CityQuest> quests
 ) implements CustomPacketPayload {
+
+    public OpenGuildViewPacket(City guild, boolean forceOpen) {
+        this(guild, forceOpen, List.copyOf(CityQuest.ALL));
+    }
 
     public static final Type<OpenGuildViewPacket> TYPE =
         new Type<>(ResourceLocation.fromNamespaceAndPath("ytermod", "open_guild_view"));
@@ -28,6 +34,7 @@ public record OpenGuildViewPacket(
         StreamCodec.composite(
                 ByteBufCodecs.fromCodec(City.CODEC_FOR_GUI), OpenGuildViewPacket::guild,
                 ByteBufCodecs.BOOL, OpenGuildViewPacket::forceOpen,
+                CityQuest.STREAM_CODEC.apply(ByteBufCodecs.list()), OpenGuildViewPacket::quests,
                 OpenGuildViewPacket::new);
 
     @Override

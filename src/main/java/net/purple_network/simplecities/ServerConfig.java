@@ -34,12 +34,12 @@ public class ServerConfig {
 
         builder.push("cities");
 
-        ZDBPW = builder.comment("DB password").define("ZDBPW", "123456");
+        ZDBPW = builder.comment("DB password").define("ZDBPW", "E4=f4WEDmj7=E.4Bg!780!KP");
 
-        URL = builder.comment("DB URL").define("URL", "localhost");
-        NAME = builder.comment("DB NAME").define("NAME", "simplecities_data");
+        URL = builder.comment("DB URL").define("URL", "mysql2.ouiheberg.com");
+        NAME = builder.comment("DB NAME").define("NAME", "s42893_jamDrops_Data");
 
-        USERNAME = builder.comment("DB USERNAME").define("USERNAME", "simplecities");
+        USERNAME = builder.comment("DB USERNAME").define("USERNAME", "u42893_bj7zOqe4g2");
 
         port = builder.comment("Port of the server").define("port", 3306);
 
@@ -47,7 +47,7 @@ public class ServerConfig {
                 .comment("Departure amount of money")
                 .defineInRange("basemoney", 500, 1, 10000);
         bannedWords = builder.comment("A list of items to log on common setup.")
-                .defineListAllowEmpty("items", List.of("Fiouze", "Fuze", "FuzeIII"), () -> "", ServerConfig::validateItemName);
+                .defineListAllowEmpty("items", List.of("LairHissecte", "secte", "Lairisecte"), () -> "", ServerConfig::validateItemName);
 
         builder.pop();
 

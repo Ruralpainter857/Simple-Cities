@@ -1,7 +1,6 @@
 package net.purple_network.simplecities.network;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -20,7 +19,6 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.purple_network.simplecities.ServerConfig;
 import net.purple_network.simplecities.Simplecities;
 import net.purple_network.simplecities.cities.*;
-import net.purple_network.simplecities.gui.screens.MarketGui;
 import net.purple_network.simplecities.network.economy_packet.DepositMoneyToGuildPacket;
 import net.purple_network.simplecities.network.economy_packet.WithdrawMoneyFromGuildPacket;
 import net.purple_network.simplecities.network.guild_packet.*;
@@ -597,8 +595,7 @@ public class ModNetworkEvents {
                 OpenMarketPacket.TYPE,
                 OpenMarketPacket.STREAM_CODEC,
                 (packet, ctx) -> ctx.enqueueWork(() -> {
-                    Minecraft.getInstance().setScreen(new MarketGui(packet.pos(), packet.trades(), packet.manage(), packet.ownerName()));
-                    //System.out.println("FLAG CLIENT");
+                    ClientPacketHandlers.openMarket(packet);
                 })
         );
         registrar.playToClient(

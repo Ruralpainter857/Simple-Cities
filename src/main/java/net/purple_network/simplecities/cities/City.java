@@ -51,7 +51,7 @@ public class City {
         this.color = color;
         this.guildMoney = 100;
         this.bankHistory = new ArrayList<>();
-        this.bankHistory.add(GuildBankTransaction.deposit("Console", 100.0D, "Fondation de la guilde"));
+        this.bankHistory.add(GuildBankTransaction.deposit("Console", 100.0D, "Fondation de la ville"));
         this.defaultGuildRank = new GuildRank("Recrue",0, new GuildPermissions(), false);
         this.guildRanks = new ArrayList<>();
         this.isRecruiting = false;

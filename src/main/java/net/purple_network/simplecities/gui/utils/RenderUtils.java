@@ -6,15 +6,21 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ShaderInstance;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.purple_network.simplecities.Simplecities;
 import net.purple_network.simplecities.gui.Draw;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 import java.io.IOException;
 
+@EventBusSubscriber(modid = Simplecities.MOD_ID, value = Dist.CLIENT)
 public class RenderUtils {
     public static ShaderInstance blurShader;
 
+    @SubscribeEvent
     public static void onRegisterShaders(RegisterShadersEvent event) {
         try {
             event.registerShader(new ShaderInstance(event.getResourceProvider(), net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("simplecities", "blur"), DefaultVertexFormat.POSITION_TEX_COLOR), shader -> {

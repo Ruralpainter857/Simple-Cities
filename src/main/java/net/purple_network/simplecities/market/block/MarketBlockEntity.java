@@ -56,7 +56,7 @@ public class MarketBlockEntity extends BlockEntity {
         this.ownerName = owner.getName().getString();
     }
     public boolean canAccessManager(UUID uuid){
-        return true; //staffList.contains(uuid) || this.owner.equals(uuid);
+        return staffList.contains(uuid) || this.owner.equals(uuid);
     }
     public void addStaff(UUID staff){
         this.staffList.add(staff);

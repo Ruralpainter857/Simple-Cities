@@ -113,13 +113,13 @@ dependencies {
 
     additionalRuntimeClasspath 'com.zaxxer:HikariCP:5.1.0'
 }
-jar {
+/*jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from {
         configurations.shippedLibs.collect { it.isDirectory() ? it : zipTree(it) }
     }
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
-}
+}*/
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.

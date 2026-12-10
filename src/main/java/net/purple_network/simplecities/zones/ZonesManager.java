@@ -25,8 +25,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class ZonesManager {
-    private static final String DB_NAME = "simplecities_data";
-
     private final List<Zone> ZONES = new ArrayList<>();
     private MinecraftServer server;
 
@@ -174,8 +172,8 @@ public class ZonesManager {
      * 3. Les zones restantes qui n'existent plus dans la DB sont supprimées de la mémoire.
      */
     public void syncClaimsWithDB() {
-        if (this.server == null) return;
-        Database db = DatabaseManager.get().database(DB_NAME);
+        if (this.server == null || !net.purple_network.simplecities.Registries.DatabaseSetup.isDatabaseReady()) return;
+        Database db = DatabaseManager.get().database(net.purple_network.simplecities.Registries.DatabaseSetup.name());
 
         // Map des claims existants en mémoire (in_game_id -> Claim)
         Map<String, Claim> existingClaims = new HashMap<>();
@@ -260,8 +258,8 @@ public class ZonesManager {
      * 3. DELETE les lignes qui n'existent plus en jeu.
      */
     public void syncClaimsToDB() {
-        if (this.server == null) return;
-        Database db = DatabaseManager.get().database(DB_NAME);
+        if (this.server == null || !net.purple_network.simplecities.Registries.DatabaseSetup.isDatabaseReady()) return;
+        Database db = DatabaseManager.get().database(net.purple_network.simplecities.Registries.DatabaseSetup.name());
 
         Map<String, Integer> existingRows = new HashMap<>(); // in_game_id -> zone_id
         for (Row row : db.raw("SELECT zone_id, in_game_id FROM claims").fetchAll()) {

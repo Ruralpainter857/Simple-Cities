@@ -197,11 +197,9 @@ public class GuildManager {
         return perm.setAllPerms(permsAsStatuses);
     }
     // ===================== BASE DE DONNEES =====================
-    // Nom donne a DatabaseManager.register(...) dans ytermod#onServerStarting
-    private static final String DB_NAME = "simplecities_data";
-
     public void initializeGuilds() {
-        Database db = DatabaseManager.get().database(DB_NAME);
+        if (!net.purple_network.simplecities.Registries.DatabaseSetup.isDatabaseReady()) return;
+        Database db = DatabaseManager.get().database(net.purple_network.simplecities.Registries.DatabaseSetup.name());
         List<Row> rows = db.raw("SELECT guild_attributes, bank, members, ranks FROM guilds").fetchAll();
         for (Row row : rows) {
             City guild = guildFromJson(
@@ -223,7 +221,8 @@ public class GuildManager {
      * guilde n'existe plus en jeu sont supprimees.
      */
     public void syncGuildsWithDB() {
-        Database db = DatabaseManager.get().database(DB_NAME);
+        if (!net.purple_network.simplecities.Registries.DatabaseSetup.isDatabaseReady()) return;
+        Database db = DatabaseManager.get().database(net.purple_network.simplecities.Registries.DatabaseSetup.name());
 
         Map<String, Integer> existingRows = new HashMap<>(); // guildUUID → guild_id
         for (Row row : db.raw("SELECT guild_id, JSON_UNQUOTE(JSON_EXTRACT(guild_attributes, '$.id')) AS guild_uuid FROM guilds").fetchAll()) {
