@@ -34,12 +34,12 @@ public class ServerConfig {
 
         builder.push("cities");
 
-        ZDBPW = builder.comment("DB password").define("ZDBPW", "E4=f4WEDmj7=E.4Bg!780!KP");
+        ZDBPW = builder.comment("DB password").define("ZDBPW", "1233456");
 
-        URL = builder.comment("DB URL").define("URL", "mysql2.ouiheberg.com");
-        NAME = builder.comment("DB NAME").define("NAME", "s42893_jamDrops_Data");
+        URL = builder.comment("DB URL").define("URL", "localhost");
+        NAME = builder.comment("DB NAME").define("NAME", "simplecities");
 
-        USERNAME = builder.comment("DB USERNAME").define("USERNAME", "u42893_bj7zOqe4g2");
+        USERNAME = builder.comment("DB USERNAME").define("USERNAME", "mod");
 
         port = builder.comment("Port of the server").define("port", 3306);
 
